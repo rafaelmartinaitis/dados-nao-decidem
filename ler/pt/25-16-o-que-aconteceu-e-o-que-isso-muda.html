@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Como usar evidências para escolher, agir e corrigir sob incerteza"><title>16. O que aconteceu — e o que isso muda? · Dados não decidem</title><link rel="stylesheet" href="reader.css"><script src="reader.js" defer></script></head>
+<body data-section="25-16-o-que-aconteceu-e-o-que-isso-muda"><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><a class="brand" href="index.html">Dados <span>não decidem</span></a><div class="tools"><button type="button" id="menu" aria-controls="indice" aria-expanded="false">Sumário</button><button type="button" id="smaller" aria-label="Diminuir tamanho do texto">A−</button><button type="button" id="larger" aria-label="Aumentar tamanho do texto">A+</button><button type="button" id="theme" aria-label="Alternar tema" aria-pressed="false">Tema</button></div></header>
+<div class="layout"><aside id="indice"><p><a href="../../index.html">← Sobre o livro, compra e apoio</a></p><p><a href="../en/25-16-what-happened-and-what-does-it-change.html" lang="en" hreflang="en">Read this section in English</a></p><p class="eyebrow">GUIA DE LEITURA</p><form role="search" id="search-form"><label for="search">Buscar no livro</label><input id="search" type="search" placeholder="Uma palavra, uma pergunta…" autocomplete="off"></form><p id="search-status" role="status"></p><ul id="results"></ul><nav aria-label="Sumário"><ol><li><a href="01-dados-nao-decidem.html">Dados não decidem</a></li><li><a href="01b-expediente.html">Expediente</a></li><li><a href="02-dedicatoria.html">Dedicatória</a></li><li><a href="03-prefacio.html">Prefácio</a></li><li><a href="04-agradecimento.html">Agradecimentos</a></li><li><a href="05-abertura-antes-do-dado-a-decisao.html">Abertura — Antes do dado, a decisão</a></li><li><a href="06-como-usar-este-livro-comece-pela-dor-que-voce-reconhece.html">Como usar este livro — Comece pela dor que você reconhece</a></li><li><a href="07-ato-i-clarear.html">Ato I — Clarear</a></li><li><a href="08-1-a-escolha-antes-da-analise.html">1. A escolha antes da análise</a></li><li><a href="09-2-o-que-precisamos-proteger.html">2. O que precisamos proteger?</a></li><li><a href="10-3-o-que-este-numero-realmente-representa.html">3. O que este número realmente representa?</a></li><li><a href="11-4-o-que-este-registro-realmente-representa.html">4. O que este registro realmente representa?</a></li><li><a href="12-ato-ii-julgar.html">Ato II — Julgar</a></li><li><a href="13-5-o-que-sabemos-e-o-que-estamos-apenas-atribuindo.html">5. O que sabemos — e o que estamos apenas atribuindo?</a></li><li><a href="14-6-inferencia-causal-comparado-a-que.html">6. Inferência causal: comparado a quê?</a></li><li><a href="15-7-que-resultado-mudaria-nossa-escolha.html">7. Que resultado mudaria nossa escolha?</a></li><li><a href="16-8-o-que-ainda-pode-ser-verdade.html">8. O que ainda pode ser verdade?</a></li><li><a href="17-9-o-que-mudou-nossa-confianca.html">9. O que mudou nossa confiança?</a></li><li><a href="18-10-quem-discorda-e-o-que-poderia-mudar-a-posicao.html">10. Quem discorda — e o que poderia mudar a posição?</a></li><li><a href="19-ato-iii-governar.html">Ato III — Governar</a></li><li><a href="20-11-como-uma-decisao-vira-infraestrutura.html">11. Como uma decisão vira infraestrutura?</a></li><li><a href="21-12-quem-pode-agir-e-quem-pode-interromper.html">12. Quem pode agir — e quem pode interromper?</a></li><li><a href="22-13-a-autoridade-funciona-quando-precisamos-dela.html">13. A autoridade funciona quando precisamos dela?</a></li><li><a href="23-14-o-que-deixou-de-ser-verdade.html">14. O que deixou de ser verdade?</a></li><li><a href="24-15-o-que-pode-ser-automatizado-e-o-que-precisa-continuar-examinavel.html">15. O que pode ser automatizado — e o que precisa continuar examinável?</a></li><li><a href="25-16-o-que-aconteceu-e-o-que-isso-muda.html" aria-current="page">16. O que aconteceu — e o que isso muda?</a></li><li><a href="26-conclusao-decidir-sem-a-promessa-de-certeza.html">Conclusão — Decidir sem a promessa de certeza</a></li><li><a href="27-uma-biblioteca-para-continuar-perguntando.html">Uma biblioteca para continuar perguntando</a></li><li><a href="28-apendice-ferramentas-para-a-proxima-decisao.html">Apêndice — Ferramentas para a próxima decisão</a></li><li><a href="29-glossario.html">Glossário</a></li><li><a href="30-bibliografia.html">Bibliografia</a></li><li><a href="32-sobre-o-autor.html">Sobre o autor</a></li></ol></nav></aside>
+<main id="conteudo" tabindex="-1"><p class="proof">1ª edição</p><article><h1 id="o-que-aconteceu-e-o-que-isso-muda">16. O que aconteceu — e o que isso muda?</h1>
+<p>Em 2017, o GitLab publicou um pós-mortem sobre uma indisponibilidade de banco de dados. Um comando removeu dados do servidor primário; backups frágeis, restaurações não testadas, alertas insuficientes e recuperação manual permitiram que a consequência se ampliasse. O relato preserva ação imediata e condições sistêmicas sem apagar nenhuma delas.</p>
+<p><strong>Autorrelato documentado.</strong> O comando que apagou dados foi imediato, mas backups, restaurações, alertas e procedimentos determinaram por que o erro se ampliou.</p>
+<p><strong>Limite.</strong> O relato foi publicado pela própria organização; permite examinar o mecanismo descrito, não certifica auditoria independente nem a eficácia posterior das correções.</p>
+<p><strong>Fonte.</strong> <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">GitLab, “Postmortem of Database Outage” (2017), seção “What went wrong”</a>.</p>
+<h2 id="a-causa-imediata-e-a-arquitetura-do-incidente">A causa imediata e a arquitetura do incidente</h2>
+<p>Reduzir o episódio ao comando produz uma história simples; dizer apenas “o sistema falhou” dissolve a ação numa abstração. A revisão preserva o ato e as decisões anteriores sobre backup, alerta, acesso, teste e recuperação. Aprendizagem começa quando a correção entra em operação e produz evidência de que alterou o mecanismo.</p>
+<p>“Havia backup” precisa virar cobertura, atualização, integridade e restauração; “o alerta funcionou”, sinal, destinatário, tempo e resposta; “o procedimento foi corrigido”, execução sob pressão. Presença não é eficácia: um controle pode existir, funcionar parcialmente ou abrir outra exposição. O autorrelato não prova a eficácia posterior das correções, mas torna essas perguntas reconstruíveis.</p>
+<h2 id="o-resultado-não-julga-o-processo-sozinho">O resultado não julga o processo sozinho</h2>
+<p>Depois do desfecho, a alternativa rejeitada parece óbvia e a pessoa mais próxima do erro concentra responsabilidade. Quando o número melhora, a distorção se inverte: improvisos e quase-erros desaparecem. O resultado importa, mas não substitui decisão, execução e contexto.</p>
+<p>Na Apollo 13, a missão de pousar falhou, a tripulação retornou e o relatório registrou problemas de projeto, fabricação, teste e gestão (Apollo 13 Review Board, 1970). O resultado final não transforma automaticamente todas as decisões anteriores em boas nem ruins.</p>
+<p>Processo e resultado formam duas perguntas: <strong>a decisão era razoável diante do que se sabia; e execução e contexto produziram que consequência?</strong></p>
+<p>Pré-mortem imagina mecanismos antes. Pós-mortem confronta-os depois. Entre um e outro, vale preservar alternativas, evidência, dissenso, versão executada e limites suficientes para que o resultado não reescreva silenciosamente o que a organização acreditava.</p>
+<h2 id="antes-imaginar-para-alterar-a-exposição">Antes: imaginar para alterar a exposição</h2>
+<p>Imaginar o risco oferece pouco conforto quando ninguém tenta executar a resposta. O pré-mortem torna dúvidas expressáveis e altera exposição, sinal ou ensaio enquanto ainda há alternativas (Klein, s.d.).</p>
+<p>Marketing, finanças, CRM, atendimento, privacidade, operações e equipe de análise registram razões separadamente antes da discussão. Essa ordem reduz a chance de que a primeira hipótese da liderança organize todas as demais. O grupo não tenta esgotar riscos; escolhe aqueles que justificam mudança de exposição, novo sinal ou ensaio verificável.</p>
+<p>O pré-mortem da Aurora seleciona cinco mecanismos que mudam desenho, limite ou ensaio:</p>
+<ul>
+<li><strong>crédito sem efeito:</strong> ROAS e receita atribuída podem subir sem avanço proporcional de receita total ou aquisição; a resposta é preservar comparação e impedir escala automática;</li>
+<li><strong>receita sem margem:</strong> custos, devoluções e mix podem derrubar margem; a resposta é reconciliar por região e conceder a finanças poder de congelar a próxima onda;</li>
+<li><strong>frequência com dano concentrado:</strong> cancelamentos, reclamações ou pedidos de menos contato podem se concentrar; a resposta é suprimir segmentos, procurar recorrência e ensaiar acesso de plantão;</li>
+<li><strong>comparação contaminada:</strong> uma promoção não prevista pode alterar um dos pares; a resposta é registrar a interferência e redesenhar antes de nova exposição;</li>
+<li><strong>reversão lenta para um estado seguro (<em>rollback</em>):</strong> comando, credencial, dependência externa e confirmação podem exceder a latência; a resposta é entrar em estado seguro e ensaiar a rota completa.</li>
+</ul>
+<p>Os riscos atravessam estados observáveis: imaginado, controle proposto, implementado, ensaiado, efetivo ou insuficiente e convertido em risco residual. Um controle proposto ainda não existe; um ensaio demonstra apenas o cenário exercitado.</p>
+<p>O <strong>Ensaio 1</strong> alcançou o gargalo de autorização, alterou contrato e criou credencial restrita. Não mediu propagação e confirmação sob ocorrência real; registrar esse limite impediu o rótulo confortável de “reversão testada”.</p>
+<h2 id="depois-preservar-verdades-simultâneas">Depois: preservar verdades simultâneas</h2>
+<p>Ao fim da onda limitada, a leitura principal conserva os 96 mil clientes nas 24 regiões, segundo a atribuição original. Os percentuais relativos abaixo sempre aparecem ao lado de seus níveis e denominadores:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabela; use as setas para rolar horizontalmente"><table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>Consequência ou sinal</th>
+<th style="text-align: right;">Mix anterior — 12 regiões</th>
+<th style="text-align: right;">Realocação — 12 regiões</th>
+<th style="text-align: right;">Contraste registrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROAS de performance</td>
+<td style="text-align: right;">6,2</td>
+<td style="text-align: right;">7,3</td>
+<td style="text-align: right;">+1,1; <strong>+18%</strong> relativo — diagnóstico operacional</td>
+</tr>
+<tr>
+<td>Receita atribuída por cliente elegível</td>
+<td style="text-align: right;">R$ 68,00</td>
+<td style="text-align: right;">R$ 76,16</td>
+<td style="text-align: right;">+R$ 8,16; <strong>+12%</strong> relativo — diagnóstico operacional</td>
+</tr>
+<tr>
+<td>Receita total por cliente elegível</td>
+<td style="text-align: right;">R$ 250,00</td>
+<td style="text-align: right;">R$ 260,00</td>
+<td style="text-align: right;">+R$ 10,00; <strong>+4%</strong> relativo — consequência secundária</td>
+</tr>
+<tr>
+<td>Margem por cliente elegível</td>
+<td style="text-align: right;">R$ 41,90</td>
+<td style="text-align: right;">R$ 40,64</td>
+<td style="text-align: right;"><strong>−R$ 1,26; −3,0%</strong> relativo; IC 95% de −R$ 3,35 a +R$ 0,83</td>
+</tr>
+<tr>
+<td>Aquisição de novos clientes</td>
+<td style="text-align: right;">10,0%</td>
+<td style="text-align: right;">9,3%</td>
+<td style="text-align: right;"><strong>−0,7 ponto percentual; −7%</strong> relativo; IC 95% de −1,6 a +0,2 ponto percentual</td>
+</tr>
+<tr>
+<td>Cancelamento no segmento de alta frequência¹</td>
+<td style="text-align: right;">2,1%</td>
+<td style="text-align: right;">4,0%</td>
+<td style="text-align: right;"><strong>+1,9 ponto percentual</strong>; limiar de resposta: +0,5 ponto percentual</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ Segmento definido antes do teste, com 18.400 clientes elegíveis, no enredo fictício. Valores pontuais e intervalos, inclusive os rotulados como IC 95%, foram estipulados para o exemplo; não resultam de dados nem de um ajuste regional reproduzível. Não são benchmark de mídia.</p>
+<p>A margem é a consequência principal. Seu intervalo ainda inclui perda e pequeno ganho, mas não alcança o efeito mínimo de <strong>+R$ 0,85 por cliente</strong> necessário para considerar outra onda. O indicador de cancelamento ultrapassa o limiar por ampla margem. A análise por intenção de tratar, portanto, não sustenta expansão e exige a retirada do segmento afetado.</p>
+<p>Uma promoção não prevista contaminou um dos pares. Excluí-lo depois de observar o resultado produz uma sensibilidade pós-hoc: −R$ 1,05 de margem por cliente, com intervalo de −R$ 3,00 a +R$ 0,90. A magnitude muda, mas a decisão não: a leitura não demonstra o ganho mínimo e o limiar de cancelamento permanece violado.</p>
+<p>A ordem de supressão também produz evidência operacional diferente da comparação causal: propagação e confirmação levam <strong>noventa minutos</strong>, diante de um limite de quinze. O teste de mídia e o ensaio de contenção respondem a perguntas distintas; ambos alteram a próxima decisão.</p>
+<p>“Sucesso” apagaria margem, aquisição e experiência; “fracasso”, o valor de encontrar limites antes da escala. A conclusão proporcional é precisa: <strong>a configuração termina; novas regiões não abrem; segmentos de alta frequência saem; a supressão precisa ser corrigida e ensaiada.</strong></p>
+<p>Marketing antecipou crédito, finanças encontrou deterioração econômica, CRM observou aquisição menor e atendimento localizou cancelamentos concentrados. Nenhuma dessas leituras precisa derrotar as demais para produzir ação.</p>
+<p>O teste estima a realocação marginal durante oito semanas; não decide o valor anual de marca. Noventa dias de demanda direta e sinais de marca continuam como evidência secundária. Limitar exposição preservou alternativas, mas o plano subestimou margem, composição do público e latência de supressão.</p>
+<p><button type="button" class="figure-open" aria-label="Ampliar figura"><img src="assets/figuras/figura_12_revisao_quatro_dimensoes.svg" alt="O registro anterior conserva alternativas, premissas, previsão, limites e autoridade. Decisão, execução, contexto e resultado são examinados separadamente e alimentam uma mudança verificável com responsável, prazo e evidência de eficácia." /><span>Ampliar figura ↗</span></button></p>
+<p>Figura 11. Revisão sem retrospectiva confortável: decisão, execução, contexto e resultado permanecem separados. O exame posterior preserva a diferença entre decisão, execução, contexto e resultado.</p>
+<h2 id="decisão-execução-contexto-e-resultado">Decisão, execução, contexto e resultado</h2>
+<p>Uma revisão posterior melhora quando quatro perguntas permanecem separadas:</p>
+<ul>
+<li><strong>Decisão:</strong> diante da informação disponível naquele momento, a escolha e seus limites eram defensáveis?</li>
+<li><strong>Execução:</strong> o que foi realmente implementado, em qual versão e com quais desvios?</li>
+<li><strong>Contexto:</strong> que condições externas ou mudanças relevantes alteraram a situação?</li>
+<li><strong>Resultado:</strong> que consequências foram observadas, para quem e em qual horizonte?</li>
+</ul>
+<p>A distinção impede dois atalhos. Um bom resultado não corrige retroativamente um processo frágil; um resultado ruim não prova que toda decisão anterior foi irracional. Também permite localizar correções diferentes. Se a escolha era razoável e a execução falhou, a próxima mudança é operacional. Se a execução foi fiel e a premissa deixou de valer, a reabertura ocorre na decisão. Se um evento externo alterou o comparador, o contexto entra na interpretação em vez de virar desculpa genérica.</p>
+<p><strong>Para aprofundar — <em>Thinking in Bets</em>.</strong> Annie Duke usa o pôquer para mostrar por que informação incompleta, probabilidade e sorte tornam perigoso julgar retrospectivamente uma escolha apenas pelo desfecho. É uma continuação natural para separar qualidade da decisão de qualidade do resultado quando a retrospectiva começa a parecer inevitável.</p>
+<p>Na Aurora, o primeiro gargalo era de autorização: CRM recebeu o alerta, mas contrato e credencial deixavam a pausa na agência fora do horário. A ocorrência posterior testou outra coisa. A credencial de plantão iniciou a supressão, mas atualização de segmentos, sincronização e confirmação levaram noventa minutos. O novo gargalo era técnico, depois do comando.</p>
+<p>“Rollback” escondia dois verbos. <strong>Iniciar</strong> exigia direito e credencial; <strong>concluir</strong>, propagar a mudança por públicos e plataforma até confirmar quem deixou de receber. Aceite da API, painel atualizado e ausência de novas impressões provam coisas diferentes.</p>
+<p>Para quem continua exposto enquanto a supressão se propaga, a latência integra a consequência. A Aurora mantém novas regiões fechadas, retira os dois segmentos de maior frequência e encerra a configuração original ao fim da janela prevista. Um comparador redesenhado, margem reconciliada e novo ensaio até a confirmação final são condições para propor outra decisão — não autorização para prolongar a anterior. A automação permanece em recomendação.</p>
+<h2 id="correção-precisa-produzir-evidência">Correção precisa produzir evidência</h2>
+<p>Pós-mortems costumam terminar em verbos vagos: treinar, comunicar, acompanhar, melhorar. A Aurora transforma cada intenção em mudança, responsável, prazo e verificação:</p>
+<ul>
+<li>a reversão passa por ensaio mensal de supressão, propagação e confirmação, inclusive fora do horário; cada etapa recebe tempo e população efetivamente retirada;</li>
+<li>margem é reconciliada por região antes de qualquer nova onda, incorporando custo, devolução e mix;</li>
+<li>frequência leva à limitação do segmento, à confirmação da supressão e ao exame de reclamações concentradas e casos corrigidos;</li>
+<li>promoções, rupturas e mudanças de campanha entram no diário de intervenções; contaminação congela expansão até análise;</li>
+<li>decisão, execução, contexto e resultado voltam à revisão em trinta e noventa dias.</li>
+</ul>
+<p>Responsável e prazo não demonstram eficácia. A revisão compara tempo por etapa, públicos retirados, diferença entre estado esperado e ativo, casos fora do canal e custos tardios. Também conserva trade-offs: acesso de plantão amplia permissões; retenção ajuda a contestar e expõe dados; congelar reduz dano e adia benefício.</p>
+<p>Condições organizacionais não apagam responsabilidade por comandos concretos; responsabilidade individual não encerra o exame de incentivos, acesso, teste, backup e recuperação.</p>
+<h2 id="memória-que-muda-a-próxima-decisão">Memória que muda a próxima decisão</h2>
+<p>A realocação gradual foi razoável porque limitou exposição; isso não transforma a previsão em acerto. Margem e aquisição caíram, um par foi contaminado e a reversão excedeu o limite. Ao mesmo tempo, o teste preservou alternativas e localizou dois gargalos.</p>
+<p>A memória da decisão conserva previsão, versão executada, interferências, dissenso, resultados, correções e próximos ensaios. Pré-mortem e pós-mortem observam essa memória em momentos diferentes. Versões, fontes e condições de refutação reduzem narrativas seletivas sem transformá-las em prova causal, jurídica ou técnica.</p>
+<p>O que muda depois da revisão alcança a próxima escolha: configuração, limites autorizados, descrição do que um controle realmente prova e perguntas que voltarão diante de outra proposta.</p>
+<p><strong>Aprender não é explicar o passado perfeitamente. É ampliar o que a próxima decisão será capaz de perceber, interromper e corrigir.</strong></p>
+<p><button type="button" class="figure-open" aria-label="Ampliar figura"><img src="assets/figuras/figura_13_trilha_aurora.svg" alt="Caso simulado. 1. Escolha limitada, capítulos 1–2. A proposta de realocar 20% vira três alternativas. Aurora escolhe testar 10% por oito semanas, com limites explícitos. 2. Significado dos registros, capítulos 3–4. ROAS deixa de ser o objetivo e passa a distribuir crédito. Plataforma, CRM e financeiro recebem usos, atrasos e limites próprios. 3. Comparação e teste, capítulos 5–7. Regiões são pareadas; margem e guardrails orientam a ação. Uma promoção não prevista contamina uma das regiões pareadas. 4. Incerteza e dissenso, capítulos 8–10. Resultados divergem por consequência; a expansão é congelada. Quatro posições chegam à decisão com suas condições de mudança. 5. Infraestrutura e autoridade, capítulos 11–13. A política recorrente passa a exigir direitos de agir, interromper e reparar. O primeiro ensaio revela latência de autorização e dependência da agência. 6. Revalidação e aprendizagem, capítulos 14–16. Contexto muda; a automação permanece no estado de recomendação. Um segundo gargalo aparece na propagação; a correção recebe novo ensaio." /><span>Ampliar figura ↗</span></button></p>
+<p>Figura 12. A trilha da decisão da Aurora. Cada etapa muda o que a organização pode afirmar ou fazer. Trilha em seis etapas da decisão simulada da Aurora, da escolha limitada à revalidação e à aprendizagem.</p>
+<p>A Aurora limitou a realocação, declarou o comparador, preservou o dissenso, descobriu dois gargalos distintos de interrupção e recusou tratar um resultado misto como vitória.</p>
+<p>Cada insuficiência encontrada alterou a escolha seguinte.</p>
+</article><nav class="chapter-nav" aria-label="Navegação entre seções"><a href="24-15-o-que-pode-ser-automatizado-e-o-que-precisa-continuar-examinavel.html">← 15. O que pode ser automatizado — e o que precisa continuar examinável?</a><a href="26-conclusao-decidir-sem-a-promessa-de-certeza.html">Conclusão — Decidir sem a promessa de certeza →</a></nav><footer><p><a href="../../index.html">← Sobre o livro, compra e apoio</a></p><p><a href="../en/25-16-what-happened-and-what-does-it-change.html" lang="en" hreflang="en">Read this section in English</a></p><p>© 2026 Rafael Martinaitis. Todos os direitos reservados.</p></footer></main></div><dialog id="figure-dialog" aria-label="Figura ampliada"><div class="zoom-tools"><button id="zoom-out" aria-label="Reduzir figura">−</button><button id="zoom-in" aria-label="Aumentar figura">+</button><button id="close-figure">Fechar</button></div><div class="diagram-canvas"><img id="zoomed-image" alt="Figura ampliada"></div><details><summary>Descrição textual da figura</summary><p id="diagram-description"></p></details></dialog></body></html>

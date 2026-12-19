@@ -1,0 +1,125 @@
+<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16. What Happened—and What Does It Change? · Data Don&#x27;t Decide</title><meta name="description" content="How to Use Evidence to Choose, Act, and Correct Course Under Uncertainty"><link rel="stylesheet" href="reader.css"><script src="reader.js" defer></script></head><body data-section="25-16-what-happened-and-what-does-it-change"><a class="skip" href="#conteudo">Skip to content</a><header class="topbar"><a class="brand" href="index.html">Data <span>Don't Decide</span></a><div class="tools"><button id="menu" aria-controls="indice" aria-expanded="false">Contents</button><button id="smaller" aria-label="Decrease text size">A−</button><button id="larger" aria-label="Increase text size">A+</button><button id="theme" aria-label="Toggle theme" aria-pressed="false">Theme</button></div></header><div class="layout"><aside id="indice"><p><a href="../../english.html">← About the book, purchase and support</a></p><p><a href="../pt/25-16-o-que-aconteceu-e-o-que-isso-muda.html" lang="pt-BR" hreflang="pt-BR">Ler esta seção em português</a></p><p class="eyebrow">READING GUIDE</p><form role="search" id="search-form"><label for="search">Search the book</label><input id="search" type="search" placeholder="A word, a question…" autocomplete="off"></form><p id="search-status" role="status"></p><ul id="results"></ul><nav aria-label="Contents"><ol><li><a href="01-data-don-t-decide.html">Data Don&#x27;t Decide</a></li><li><a href="01b-publication-details.html">Publication details</a></li><li><a href="02-dedication.html">Dedication</a></li><li><a href="03-preface.html">Preface</a></li><li><a href="04-acknowledgment.html">Acknowledgments</a></li><li><a href="05-opening-before-the-data-the-decision.html">Opening — Before the Data, the Decision</a></li><li><a href="06-how-to-use-this-book-start-with-the-problem-you-recognize.html">How to Use This Book — Start with the Problem You Recognize</a></li><li><a href="07-act-i-clarify.html">Act I — Clarify</a></li><li><a href="08-1-the-choice-before-analysis.html">1. The Choice Before Analysis</a></li><li><a href="09-2-what-do-we-need-to-protect.html">2. What do we need to protect?</a></li><li><a href="10-3-what-does-this-number-really-represent.html">3. What Does This Number Really Represent?</a></li><li><a href="11-4-what-does-this-record-really-represent.html">4. What Does This Record Really Represent?</a></li><li><a href="12-act-ii-judge.html">Act II — Judge</a></li><li><a href="13-5-what-do-we-know-and-what-are-we-merely-attributing.html">5. What Do We Know—and What Are We Merely Attributing?</a></li><li><a href="14-6-causal-inference-compared-with-what.html">6. Causal Inference: Compared with What?</a></li><li><a href="15-7-what-result-would-change-our-choice.html">7. What Result Would Change Our Choice?</a></li><li><a href="16-8-what-might-still-be-true.html">8. What Might Still Be True?</a></li><li><a href="17-9-what-changed-our-confidence.html">9. What Changed Our Confidence?</a></li><li><a href="18-10-who-disagrees-and-what-could-change-their-position.html">10. Who disagrees—and what could change their position?</a></li><li><a href="19-act-iii-govern.html">Act III — Govern</a></li><li><a href="20-11-how-does-a-decision-become-infrastructure.html">11. How does a decision become infrastructure?</a></li><li><a href="21-12-who-can-act-and-who-can-stop.html">12. Who Can Act—and Who Can Stop?</a></li><li><a href="22-13-does-authority-work-when-we-need-it.html">13. Does Authority Work When We Need It?</a></li><li><a href="23-14-what-stopped-being-true.html">14. What Stopped Being True?</a></li><li><a href="24-15-what-can-be-automated-and-what-must-remain-reviewable.html">15. What Can Be Automated—and What Must Remain Reviewable?</a></li><li><a href="25-16-what-happened-and-what-does-it-change.html" aria-current="page">16. What Happened—and What Does It Change?</a></li><li><a href="26-conclusion-deciding-without-the-promise-of-certainty.html">Conclusion — Deciding Without the Promise of Certainty</a></li><li><a href="27-a-library-for-continuing-the-questions.html">A library for continuing the questions</a></li><li><a href="28-appendix-tools-for-the-next-decision.html">Appendix — Tools for the next decision</a></li><li><a href="29-glossary.html">Glossary</a></li><li><a href="30-bibliography.html">Bibliography</a></li><li><a href="32-about-the-author.html">About the Author</a></li></ol></nav></aside><main id="conteudo" tabindex="-1"><p class="proof">First edition</p><article><h1 id="what-happenedand-what-does-it-change">16. What Happened—and What Does It Change?</h1>
+<p>In 2017, GitLab published a postmortem about a database outage. One command deleted data from the primary server; fragile backups, untested restores, insufficient alerts, and manual recovery allowed the consequences to escalate. The account preserves both the immediate action and the systemic conditions without erasing either.</p>
+<p><strong>Documented first-party account.</strong> The command that deleted the data was the immediate event, but backups, restores, alerts, and procedures determined why the error became more serious.</p>
+<p><strong>Limit.</strong> The account was published by the organization itself. It allows us to examine the mechanism described, but does not constitute an independent audit or establish the subsequent effectiveness of the corrections.</p>
+<p><strong>Source.</strong> <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">GitLab, “Postmortem of Database Outage” (2017), “What went wrong”</a>.</p>
+<h2 id="the-immediate-cause-and-the-architecture-of-the-incident">The Immediate Cause and the Architecture of the Incident</h2>
+<p>Reducing the episode to the command produces a simple story; saying only “the system failed” dissolves the action into an abstraction. The review preserves the act and the earlier decisions about backups, alerts, access, testing, and recovery. Learning begins when a correction enters operation and produces evidence that it has changed the mechanism.</p>
+<p>“There was a backup” must become questions of coverage, freshness, integrity, and restoration; “the alert worked” must become signal, recipient, time, and response; “the procedure was corrected” must become execution under pressure. Existence is not effectiveness: a control may exist, work only partially, or create another exposure. The organization’s own account does not prove that its later corrections were effective, but it makes these questions possible to reconstruct.</p>
+<h2 id="the-outcome-does-not-judge-the-process-on-its-own">The Outcome Does Not Judge the Process on Its Own</h2>
+<p>After an outcome, the rejected alternative seems obvious, and the person closest to the error attracts responsibility. When the number improves, the distortion reverses: improvisations and near misses disappear. The outcome matters, but it does not replace the decision, its execution, or its context.</p>
+<p>In Apollo 13, the mission to land on the Moon failed, the crew returned, and the review report documented problems in design, manufacturing, testing, and management (Apollo 13 Review Board, 1970). The final outcome does not automatically make every earlier decision good or bad.</p>
+<p>Process and outcome raise two questions: <strong>was the decision reasonable given what was known at the time; and what consequences did execution and context produce?</strong></p>
+<p>A pre-mortem imagines mechanisms beforehand. A postmortem confronts them afterward. Between the two, it is worth preserving the alternatives, evidence, dissent, implemented version, and limitations, so that the result does not silently rewrite what the organization believed.</p>
+<h2 id="before-imagine-in-order-to-change-exposure">Before: Imagine in Order to Change Exposure</h2>
+<p>Imagining a risk offers little comfort if nobody tries to carry out the response. A pre-mortem makes doubts expressible and changes exposure, signals, or rehearsals while alternatives still exist (Klein, n.d.).</p>
+<p>Marketing, finance, CRM, customer service, privacy, operations, and analytics record their reasons separately before the discussion. That order reduces the chance that the leadership’s first hypothesis will frame all the others. The group does not try to exhaust every risk; it selects those that justify a change in exposure, a new signal, or a verifiable rehearsal.</p>
+<p>Aurora’s pre-mortem selects five mechanisms that change the design, a limit, or a rehearsal:</p>
+<ul>
+<li><strong>Credit without effect:</strong> ROAS and attributed revenue can rise without proportional gains in total revenue or acquisition; the response is to preserve the comparison and prevent automatic expansion.</li>
+<li><strong>Revenue without margin:</strong> costs, returns, and the sales mix can undermine margin; the response is to reconcile results by region and give finance the authority to freeze the next wave.</li>
+<li><strong>Frequency with concentrated harm:</strong> cancellations, complaints, or requests for less contact can cluster within a group; the response is to suppress segments, search for recurrence, and rehearse after-hours access.</li>
+<li><strong>Contaminated comparison:</strong> an unplanned promotion can affect one matched pair; the response is to record the interference and redesign the comparison before further exposure.</li>
+<li><strong>Slow return to a safe state (<em>rollback</em>):</strong> commands, credentials, external dependencies, and confirmation can exceed the response-time limit; the response is to enter a safe state and rehearse the entire route.</li>
+</ul>
+<p>Risks move through observable states: imagined, control proposed, implemented, rehearsed, effective or insufficient, and incorporated into residual risk. A proposed control does not yet exist; a rehearsal demonstrates only the scenario exercised.</p>
+<p><strong>Rehearsal 1</strong> reached the authorization bottleneck, led to a contractual change, and created restricted credentials. It did not measure propagation and confirmation during a real incident. Recording that limitation prevented the comforting label “rollback tested.”</p>
+<h2 id="after-preserve-simultaneous-truths">After: Preserve Simultaneous Truths</h2>
+<p>At the end of the limited wave, the primary analysis retains all 96,000 customers in the 24 regions under their original assignments. Relative percentages below always appear alongside their underlying levels and denominators:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table; use arrow keys to scroll horizontally"><table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>Consequence or signal</th>
+<th style="text-align: right;">Previous mix — 12 regions</th>
+<th style="text-align: right;">Reallocation — 12 regions</th>
+<th>Recorded contrast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance ROAS</td>
+<td style="text-align: right;">6.2</td>
+<td style="text-align: right;">7.3</td>
+<td>+1.1; <strong>+18%</strong> relative — operational diagnostic</td>
+</tr>
+<tr>
+<td>Attributed revenue per eligible customer</td>
+<td style="text-align: right;">R$68.00</td>
+<td style="text-align: right;">R$76.16</td>
+<td>+R$8.16; <strong>+12%</strong> relative — operational diagnostic</td>
+</tr>
+<tr>
+<td>Total revenue per eligible customer</td>
+<td style="text-align: right;">R$250.00</td>
+<td style="text-align: right;">R$260.00</td>
+<td>+R$10.00; <strong>+4%</strong> relative — secondary consequence</td>
+</tr>
+<tr>
+<td>Margin per eligible customer</td>
+<td style="text-align: right;">R$41.90</td>
+<td style="text-align: right;">R$40.64</td>
+<td><strong>−R$1.26; −3.0%</strong> relative; 95% CI from −R$3.35 to +R$0.83</td>
+</tr>
+<tr>
+<td>New-customer acquisition</td>
+<td style="text-align: right;">10.0%</td>
+<td style="text-align: right;">9.3%</td>
+<td><strong>−0.7 percentage points; −7%</strong> relative; 95% CI from −1.6 to +0.2 percentage points</td>
+</tr>
+<tr>
+<td>Cancellations in the high-frequency segment¹</td>
+<td style="text-align: right;">2.1%</td>
+<td style="text-align: right;">4.0%</td>
+<td><strong>+1.9 percentage points</strong>; response threshold: +0.5 percentage points</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ Segment defined before the test, with 18,400 eligible customers in the fictional scenario. Point estimates and intervals, including those labeled 95% CI, were stipulated for this example; they do not come from data or a reproducible regional adjustment. They are not advertising benchmarks.</p>
+<p>Margin is the primary consequence. Its interval still includes loss and a small gain, but does not reach the minimum effect of <strong>+R$0.85 per customer</strong> needed to consider another wave. The cancellation indicator exceeds its threshold by a wide margin. The intention-to-treat analysis therefore does not support expansion and calls for the affected segment to be removed.</p>
+<p>An unplanned promotion contaminated one pair. Excluding it after observing the result produces a post-hoc sensitivity analysis: −R$1.05 in margin per customer, with an interval from −R$3.00 to +R$0.90. The magnitude changes, but the decision does not: this reading does not establish the minimum gain, and the cancellation threshold remains violated.</p>
+<p>The suppression order also yields operational evidence distinct from the causal comparison: propagation and confirmation take <strong>ninety minutes</strong>, against a fifteen-minute limit. The media test and the containment rehearsal answer different questions; both change the next decision.</p>
+<p>“Success” would erase margin, acquisition, and experience; “failure” would erase the value of discovering limits before scaling. The proportionate conclusion is precise: <strong>the configuration ends; no new regions open; the high-frequency segments are removed; suppression must be corrected and rehearsed.</strong></p>
+<p>Marketing anticipated credit, finance found economic deterioration, CRM observed lower acquisition, and customer service identified concentrated cancellations. None of these readings needs to defeat the others to produce action.</p>
+<p>The test estimates the marginal reallocation over eight weeks; it does not determine the annual value of brand advertising. Ninety days of direct-demand and brand signals continue as secondary evidence. Limiting exposure preserved alternatives, but the plan underestimated the effects on margin, audience composition, and suppression latency.</p>
+<p><button type="button" class="figure-open" aria-label="Enlarge figure"><img src="assets/figures/figure_12_four_dimensions_review.svg" alt="Decision, execution, context and outcome reviewed separately. Review separates decision, execution, context, and outcome A later review must not rewrite the earlier record. Before the decision alternatives · assumptions · forecast · limits · authority Decision the reasoning Execution what was done Context what changed Outcome what occurred Verifiable change owner · deadline · evidence of effectiveness" /><span>Enlarge figure ↗</span></button></p>
+<p><em>Figure 11. Review without the comfort of hindsight: decision, execution, context, and outcome remain separate. The retrospective examination preserves the distinction between them.</em></p>
+<h2 id="decision-execution-context-and-outcome">Decision, Execution, Context, and Outcome</h2>
+<p>A retrospective review improves when four questions remain separate:</p>
+<ul>
+<li><strong>Decision:</strong> given the information available at the time, were the choice and its limits defensible?</li>
+<li><strong>Execution:</strong> what was actually implemented, in which version, and with what deviations?</li>
+<li><strong>Context:</strong> what external conditions or relevant changes altered the situation?</li>
+<li><strong>Outcome:</strong> what consequences were observed, for whom, and over what horizon?</li>
+</ul>
+<p>The distinction prevents two shortcuts. A good outcome does not retroactively repair a fragile process; a bad outcome does not prove that every previous decision was irrational. It also points to different corrections. If the choice was reasonable and execution failed, the next change is operational. If execution was faithful and a premise stopped holding, the decision must be reopened. If an external event altered the comparator, context belongs in the interpretation rather than becoming a generic excuse.</p>
+<p><strong>Further reading — <em>Thinking in Bets</em>.</strong> Annie Duke uses poker to show why incomplete information, probability, and luck make it dangerous to judge a choice retrospectively by its outcome alone. It is a natural continuation for separating decision quality from outcome quality when hindsight starts to make events seem inevitable.</p>
+<p>At Aurora, the first bottleneck was authorization: CRM received the alert, but the contract and credentials left the after-hours pause in the agency’s hands. The later incident tested something else. The on-call credentials initiated suppression, but segment updates, synchronization, and confirmation took ninety minutes. The new bottleneck was technical and occurred after the command.</p>
+<p>“Rollback” concealed two verbs. <strong>Starting</strong> required authority and credentials; <strong>completing</strong> required propagating the change through audiences and the platform until it could be confirmed who was no longer receiving the campaign. API acknowledgment, an updated dashboard, and the absence of new impressions prove different things.</p>
+<p>For those still exposed while suppression propagates, latency is part of the consequence. Aurora keeps new regions closed, removes the two highest-frequency segments, and ends the original configuration at the planned close of the window. A redesigned comparator, reconciled margin, and a new rehearsal through final confirmation are conditions for proposing another decision—not authorization to extend the previous one. Automation remains in recommendation mode.</p>
+<h2 id="correction-must-produce-evidence">Correction Must Produce Evidence</h2>
+<p>Postmortems often end with vague verbs: train, communicate, monitor, improve. Aurora turns each intention into a change, an owner, a deadline, and a verification:</p>
+<ul>
+<li>rollback becomes a monthly rehearsal of suppression, propagation, and confirmation, including after hours; each stage records its duration and the population actually removed;</li>
+<li>margin is reconciled by region before any new wave, incorporating costs, returns, and sales mix;</li>
+<li>frequency triggers segment limits, confirmation of suppression, and examination of concentrated complaints and corrected cases;</li>
+<li>promotions, stockouts, and campaign changes enter an intervention log; contamination freezes expansion until it is analyzed;</li>
+<li>decision, execution, context, and outcome return for review after thirty and ninety days.</li>
+</ul>
+<p>An owner and a deadline do not demonstrate effectiveness. The review compares time by stage, audiences removed, differences between expected and active states, cases that never reached the reporting channel, and delayed costs. It also preserves trade-offs: on-call access broadens permissions; retention supports challenge but exposes data; a freeze reduces harm but delays potential benefits.</p>
+<p>Organizational conditions do not erase responsibility for specific commands; individual responsibility does not end the examination of incentives, access, testing, backups, and recovery.</p>
+<h2 id="memory-that-changes-the-next-decision">Memory That Changes the Next Decision</h2>
+<p>Gradual reallocation was reasonable because it limited exposure; that does not turn the forecast into a success. Margin and acquisition declined, one pair was contaminated, and rollback exceeded the response-time limit. At the same time, the test preserved alternatives and identified two bottlenecks.</p>
+<p>Decision memory retains the forecast, implemented version, interference, dissent, outcomes, corrections, and future rehearsals. Pre-mortem and postmortem examine that memory at different times. Versions, sources, and conditions for refutation reduce selective narratives without turning them into causal, legal, or technical proof.</p>
+<p>What changes after the review must reach the next choice: the configuration, authorized limits, description of what a control actually proves, and questions that will return with another proposal.</p>
+<p><strong>Learning is not explaining the past perfectly. It is expanding what the next decision will be able to perceive, interrupt, and correct.</strong></p>
+<p><button type="button" class="figure-open" aria-label="Enlarge figure"><img src="assets/figures/figure_13_aurora_journey.svg" alt="Aurora decision journey from a limited test to learning and revalidation. Aurora’s decision journey Simulated case: each stage changes what the organization may claim or do. 1 Limited choice ch. 1–2 A proposed 20% reallocation becomes three alternatives. Aurora tests 10% for eight weeks, with explicit limits. 2 Meaning of records ch. 3–4 ROAS stops being the objective and starts assigning credit. Platform, CRM, and finance get distinct uses, delays, and limits. 3 Comparison and testing ch. 5–7 Regions are matched; margin and guardrails guide action. An unplanned promotion contaminates one matched region. 4 Uncertainty and dissent ch. 8–10 Results differ by consequence; expansion is frozen. Four positions reach the decision with conditions for change. 5 Infrastructure and authority ch. 11–13 The recurring policy requires rights to act, stop, and repair. The first rehearsal reveals authorization latency and agency dependence. 6 Revalidation and learning ch. 14–16 Context changes; automation stays in a recommendation state. A second bottleneck appears in propagation; the correction receives a new rehearsal. One stage’s outcome changes the question and the authorization for the next stage." /><span>Enlarge figure ↗</span></button></p>
+<p><em>Figure 12. Aurora’s decision journey. Each stage changes what the organization can claim or do. The six-stage path runs from the limited choice through revalidation and learning.</em></p>
+<p>Aurora limited reallocation, made the comparator explicit, preserved dissent, discovered two distinct interruption bottlenecks, and refused to treat a mixed result as victory.</p>
+<p>Each shortcoming identified changed the choice that followed.</p>
+</article><nav class="chapter-nav" aria-label="Between sections"><a href="24-15-what-can-be-automated-and-what-must-remain-reviewable.html">← 15. What Can Be Automated—and What Must Remain Reviewable?</a><a href="26-conclusion-deciding-without-the-promise-of-certainty.html">Conclusion — Deciding Without the Promise of Certainty →</a></nav><footer><p><a href="../../english.html">← About the book, purchase and support</a></p><p><a href="../pt/25-16-o-que-aconteceu-e-o-que-isso-muda.html" lang="pt-BR" hreflang="pt-BR">Ler esta seção em português</a></p><p>© 2026 Rafael Martinaitis. All rights reserved.</p></footer></main></div><dialog id="figure-dialog" aria-label="Enlarged figure"><div class="zoom-tools"><button id="zoom-out" aria-label="Reduce figure">−</button><button id="zoom-in" aria-label="Enlarge figure">+</button><button id="close-figure">Close</button></div><div class="diagram-canvas"><img id="zoomed-image" alt="Enlarged figure"></div><details><summary>Text description</summary><p id="diagram-description"></p></details></dialog></body></html>
