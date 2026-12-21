@@ -3,10 +3,158 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Edição impressa · Dados não decidem</title>
-<link rel="stylesheet" href="../portal.1e6cb24c3e86.css">
+<link rel="stylesheet" href="../portal.a844f6207498.css">
 </head><body class="print-page"><main><div class="print-panel">
 <div class="print-heading">
 <img src="../assets/capa-pt.svg" width="66" height="94" alt="Dados não decidem">
 <div><p class="eyebrow">Edição impressa</p><h1 id="print-title">Em breve</h1></div></div>
-<p id="print-message">A edição em português de <em>Dados não decidem</em> custará <strong>R$ 35 + frete</strong>. O link da loja aparecerá aqui.</p>
-<a class="button" href="../index.html#comprar">← Voltar ao livro</a></div></main></body></html>
+<p id="print-message">Preço previsto, sem frete ou impostos adicionais.</p>
+<div class="markets">
+<label>País da loja<select data-market autofocus><option value="DE" data-store="Amazon.de" data-currency="EUR" data-price="5.99">Alemanha · € 5,99</option><option value="AU" data-store="Amazon.com.au" data-currency="AUD" data-price="12.99">Austrália · AU$ 12,99</option><option value="BR" data-store="UICLAP" data-currency="BRL" data-price="34.99" selected>Brasil · R$ 34,99</option><option value="BE" data-store="Amazon.com.be" data-currency="EUR" data-price="5.99">Bélgica · € 5,99</option><option value="CA" data-store="Amazon.ca" data-currency="CAD" data-price="8.49">Canadá · CA$ 8,49</option><option value="ES" data-store="Amazon.es" data-currency="EUR" data-price="5.99">Espanha · € 5,99</option><option value="US" data-store="Amazon.com" data-currency="USD" data-price="6.49">Estados Unidos · US$ 6,49</option><option value="FR" data-store="Amazon.fr" data-currency="EUR" data-price="5.99">França · € 5,99</option><option value="IE" data-store="Amazon.ie" data-currency="EUR" data-price="5.99">Irlanda · € 5,99</option><option value="IT" data-store="Amazon.it" data-currency="EUR" data-price="5.99">Itália · € 5,99</option><option value="JP" data-store="Amazon.co.jp" data-currency="JPY" data-price="1000">Japão · ¥ 1000</option><option value="NL" data-store="Amazon.nl" data-currency="EUR" data-price="5.99">Países Baixos · € 5,99</option><option value="PL" data-store="Amazon.pl" data-currency="PLN" data-price="26.99">Polônia · zł 26,99</option><option value="GB" data-store="Amazon.co.uk" data-currency="GBP" data-price="5.49">Reino Unido · £ 5,49</option><option value="SE" data-store="Amazon.se" data-currency="SEK" data-price="64.99">Suécia · SEK 64,99</option></select></label>
+<label>Idioma do livro<select data-edition><option value="pt" selected>Português</option><option value="en" >Inglês</option></select></label>
+<button type="button" class="button primary" data-interest hidden>Tenho interesse · <span></span></button>
+<p role="status" hidden>Obrigado pelo interesse! O link da loja aparecerá aqui quando o livro estiver disponível.</p>
+</div>
+<script>
+(() => {
+ const box=document.currentScript.previousElementSibling;
+ const market=box.querySelector('[data-market]');
+ const button=box.querySelector('button');
+ const note=box.querySelector('p');
+ function refresh() {
+   button.querySelector('span').textContent=market.selectedOptions[0].dataset.store;
+   button.hidden=false;
+   note.hidden=true;
+ }
+ box.addEventListener('change',refresh);
+ button.addEventListener('click',()=>{
+   button.hidden=true;
+   note.hidden=false;
+ });
+ refresh();
+})();
+</script><a class="button" href="../index.html#comprar">← Voltar ao livro</a></div><aside data-analytics  hidden>
+<span>Posso usar cookies do Google Analytics para entender como você lê e baixa o livro? <a href="../privacidade.html">Privacidade</a></span>
+<button type="button" value="yes">Permitir</button>
+<button type="button" value="no">Recusar</button></aside>
+<script type="module">(() => {
+  const panel = document.querySelector('[data-analytics]');
+  if (!panel) return;
+  const key = 'dados-nao-decidem:analytics:v1';
+  const policy = panel.hasAttribute('data-policy');
+  const panels = [panel];
+  const picker = document.querySelector('dialog .markets');
+  if (picker) {
+    const copy = panel.cloneNode(true);
+    const more = copy.querySelector('a');
+    copy.querySelector('span').replaceChildren(
+      document.documentElement.lang.startsWith('pt') ? 'Permitir cookies do Google Analytics? ' : 'Allow Google Analytics cookies? ', more
+    );
+    picker.querySelector('[data-interest]').before(copy);
+    panels.push(copy);
+  }
+  const controls = panels.flatMap(el => [...el.querySelectorAll('button')]);
+  let active = false;
+  function apply(choice) {
+    panels.forEach(el => el.hidden = !policy && !!choice);
+    controls.forEach(button => button.setAttribute('aria-pressed', String(button.value === choice)));
+    if (choice !== 'yes') {
+      if (active) location.reload();
+      return;
+    }
+    if (active) return;
+    active = true;
+    const layer = window.dataLayer = window.dataLayer || [];
+    function gtag() { layer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    gtag('set', 'cookie_domain', 'none');
+    gtag('set', 'cookie_path', '/dados-nao-decidem/');
+    layer.push({'gtm.start': Date.now(), event:'gtm.js'});
+    gtag('config', 'G-W90TVN1R30', {send_page_view:false});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WXPWD6TF';
+    document.head.append(script);
+  }
+  // One choice per activation, including links inserted by the reader.
+  // Only controlled labels go to GA4. Never copy link text, URLs or Pix values.
+  function trackChoice(event) {
+    if (!active || read() === 'no' || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target.closest('a[href],#get-file,#get-coffee,button[id$="copy-pix"]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    const chapter = link.closest('article[data-section]')?.dataset.section;
+    const area = link.closest('.gate-panel,#formats,#coffee,#livro,#downloads,#leitura,#apoiar,#contato,header,footer,.reader-panel,.reader-content,.reader-tools,.privacy');
+    const location = area?.id || area?.classList[0] || area?.localName || 'page';
+    const format = link.dataset.download || link.closest('[data-choice]')?.dataset.choice;
+    const target = href.match(/(?:#ler\/|ler\/(?:pt|en)\/)(\d+)/);
+    let choice = 'other_link';
+    if (link.matches('.offer,#buy-print,.print-actions a,.print-panel a')) choice = 'print_options';
+    else if (link.hasAttribute('download')) choice = 'download_confirm';
+    else if (format) choice = 'download_select';
+    else if (link.matches('.linkedin')) choice = 'linkedin';
+    else if (link.matches('[data-language-switch],.reader-lang')) choice = 'language_switch';
+    else if (link.matches('#read,.book')) choice = 'read_start';
+    else if (link.id === 'resume') choice = 'read_resume';
+    else if (link.id === 'get-file') choice = 'download_menu';
+    else if (link.id === 'get-coffee') choice = 'coffee_menu';
+    else if (link.matches('button')) choice = 'pix_copy_click';
+    else if (target) choice = 'chapter';
+    else if (/^https?:/.test(href)) choice = 'reference';
+    else if (/privacy|privacidade/.test(href)) choice = 'privacy';
+    else if (link.matches('.wordmark,.reader-back')) choice = 'home';
+    else if (/^#(livro|comprar|apoiar|downloads|leitura|contato|top|conteudo)$/.test(href)) choice = 'nav_' + href.slice(1);
+    const params = {
+      send_to: 'G-W90TVN1R30',
+      link_choice: choice,
+      link_area: link.matches('.offer-reader') ? 'reader' : location,
+      site_language: document.documentElement.lang.slice(0,2),
+      link_position: Array.from(document.querySelectorAll('a[href]')).indexOf(link) + 1
+    };
+    if (format) params.book_format = format;
+    if (chapter) params.source_chapter = chapter;
+    if (target) params.target_chapter = target[1];
+    if (choice === 'language_switch') params.target_language = link.hreflang.slice(0,2);
+    if (choice === 'print_options') {
+      params.store_status = link.matches('[data-offer],#buy-print') ? 'coming_soon' : 'available';
+      params.store_market = link.dataset.market || 'global';
+    }
+    window.gtag('event', 'book_link_click', params);
+  }
+  document.addEventListener('click', trackChoice, true);
+  document.addEventListener('auxclick', trackChoice, true);
+  function marketEvent(event) {
+    const box = event.target.closest('.markets');
+    if (!box || !active || read() === 'no') return;
+    const lead = event.type === 'click';
+    if (lead && !event.target.closest('[data-interest]:not([hidden])')) return;
+    const option = box.querySelector('[data-market]').selectedOptions[0];
+    window.gtag('event', lead ? 'generate_lead' : 'book_store_select', {
+      send_to: 'G-W90TVN1R30',
+      store_market: option.value,
+      store_name: option.dataset.store,
+      store_status: 'coming_soon',
+      book_language: box.querySelector('[data-edition]').value,
+      site_language: document.documentElement.lang.slice(0,2),
+      book_format: 'print',
+      list_price: Number(option.dataset.price),
+      price_currency: option.dataset.currency,
+      link_area: box.closest('dialog') ? 'dialog' : 'store_page'
+    });
+  }
+  document.addEventListener('change', marketEvent, true);
+  document.addEventListener('click', marketEvent, true);
+  function read() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  controls.forEach(button => button.addEventListener('click', () => {
+    try { localStorage.setItem(key, button.value); } catch {}
+    apply(button.value);
+  }));
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) apply(read());
+  });
+  apply(read());
+})();
+</script></main></body></html>
