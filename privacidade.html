@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacidade · Dados não decidem</title><meta name="description" content="Como usar evidências para escolher, agir e corrigir sob incerteza">
 <meta name="theme-color" content="#faf8f2">
-<link rel="stylesheet" href="portal.7a873209dad3.css"><link rel="alternate" hreflang="pt-BR" href="privacidade.html"><link rel="alternate" hreflang="en" href="privacy.html">
+<link rel="stylesheet" href="portal.1e6cb24c3e86.css"><link rel="alternate" hreflang="pt-BR" href="privacidade.html"><link rel="alternate" hreflang="en" href="privacy.html">
 
 </head><body id="top">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -11,7 +11,51 @@
 <a class="wordmark" href="index.html"><svg class="icon logo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4C7 4 7 12 12 12s5-8 10-8M2 20c5 0 5-8 10-8s5 8 10 8M1 12h22"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Dados não decidem</a>
 <nav class="nav-links" aria-label="Navegação principal"><a class="nav-downloads" href="index.html#downloads">Downloads</a><a class="nav-comprar" href="index.html#comprar">Livro físico</a><a class="nav-apoiar" href="index.html#apoiar"><svg class="icon coffee-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M6 2c-2 2 2 2 0 4m4-4c-2 2 2 2 0 4m4-4c-2 2 2 2 0 4"/></svg><span class="coffee-full">Pagar um café</span><span class="coffee-short">Apoiar</span></a><a class="nav-leitura" href="index.html#leitura">Capítulos</a></nav>
 <div class="language" role="group" aria-label="Idioma"><a data-language-switch href="privacidade.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português" title="Português" aria-current="page">PT</a><a data-language-switch href="privacy.html" lang="en" hreflang="en" aria-label="English" title="English">EN</a></div></div></header>
-<main id="conteudo"><div class="wrap privacy"><a class="back" href="index.html">← Voltar ao livro</a><h1>Privacidade</h1><p>A leitura e os downloads não exigem cadastro. As preferências e a posição de leitura são guardadas apenas no armazenamento local deste navegador, quando permitido.</p><p>O link de contato abre meu perfil no LinkedIn. Você decide se quer me enviar uma mensagem.</p><p>O botão copia a chave Pix. Você escolhe o valor e confirma a transferência no aplicativo do seu banco. O site não coleta dados bancários. As compras do livro impresso serão feitas nas lojas indicadas.</p></div></main>
+<main id="conteudo"><div class="wrap privacy"><a class="back" href="index.html">← Voltar ao livro</a><h1>Privacidade</h1><p>A leitura e os downloads não exigem cadastro. As preferências e a posição de leitura são guardadas apenas no armazenamento local deste navegador, quando permitido.</p><p>O link de contato abre meu perfil no LinkedIn. Você decide se quer me enviar uma mensagem.</p><p>O botão copia a chave Pix. Você escolhe o valor e confirma a transferência no aplicativo do seu banco. O site não coleta dados bancários. As compras do livro impresso serão feitas nas lojas indicadas.</p><p>Com sua permissão, o Google Analytics 4 usa cookies para medir visitas, navegação e cliques em downloads. O Google recebe dados como a página visitada e o tipo de dispositivo. Sua escolha fica salva neste navegador e pode ser alterada abaixo a qualquer momento. Recusar interrompe a medição futura.</p><aside data-analytics data-policy hidden>
+<span>Posso usar cookies do Google Analytics para entender como você lê e baixa o livro? </span>
+<button type="button" value="yes">Permitir</button>
+<button type="button" value="no">Recusar</button></aside>
+<script>(() => {
+  const panel = document.querySelector('[data-analytics]');
+  if (!panel) return;
+  const key = 'dados-nao-decidem:analytics:v1';
+  const policy = panel.hasAttribute('data-policy');
+  const controls = panel.querySelectorAll('button');
+  let active = false;
+  function apply(choice) {
+    panel.hidden = !policy && !!choice;
+    controls.forEach(button => button.setAttribute('aria-pressed', String(button.value === choice)));
+    if (choice !== 'yes') {
+      if (active) location.reload();
+      return;
+    }
+    if (active) return;
+    active = true;
+    const layer = window.dataLayer = window.dataLayer || [];
+    function gtag() { layer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    gtag('set', 'cookie_domain', 'none');
+    gtag('set', 'cookie_path', '/dados-nao-decidem/');
+    layer.push({'gtm.start': Date.now(), event:'gtm.js'});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WXPWD6TF';
+    document.head.append(script);
+  }
+  function read() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  controls.forEach(button => button.addEventListener('click', () => {
+    try { localStorage.setItem(key, button.value); } catch {}
+    apply(button.value);
+  }));
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) apply(read());
+  });
+  apply(read());
+})();
+</script></div></main>
 <footer><div class="wrap footer-row"><div>© 2026 Rafael Martinaitis. Todos os direitos reservados. Leitura gratuita não concede licença de reprodução.</div>
 <a href="privacidade.html">Privacidade</a><a href="#top">Voltar ao início ↑</a></div></footer>
 </body></html>

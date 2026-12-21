@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dados não decidem · Rafael Martinaitis</title><meta name="description" content="Como usar evidências para escolher, agir e corrigir sob incerteza">
 <meta name="theme-color" content="#faf8f2">
-<link rel="stylesheet" href="portal.7a873209dad3.css"><link rel="alternate" hreflang="pt-BR" href="index.html"><link rel="alternate" hreflang="en" href="english.html">
+<link rel="stylesheet" href="portal.1e6cb24c3e86.css"><link rel="alternate" hreflang="pt-BR" href="index.html"><link rel="alternate" hreflang="en" href="english.html">
 <link rel="stylesheet" href="confirm.54de40c413bc.css"><script type="module" src="confirm.a27cdf7ffebc.mjs"></script>
 <link rel="stylesheet" href="continuous.7a7b475d9511.css"></head><body id="top">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -45,6 +45,51 @@
 <p>Texto por seção e figuras em um arquivo ZIP.</p><a class="text-link" href="baixar/pt/markdown.html" data-download="markdown"><svg class="icon download-icon" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg>Baixar Markdown</a></div></div>
 <div id="comprar" class="print-row"><svg class="icon print-icon" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18V5a2 2 0 0 1 2-2h12v14H7a2 2 0 1 0 0 4h12M17 17v4M9 3v14"></path></svg><div><h3>Edição impressa<span id="print-status">Em breve</span></h3><p>Em português · Formato A5 · Preto e branco</p></div>
 <div class="price"><strong>R$ 35</strong> + frete</div><div class="print-actions"><a class="button" id="buy-print" href="comprar/pt.html" aria-describedby="print-status">Comprar livro físico</a></div></div>
+<aside data-analytics hidden>
+<span>Posso usar cookies do Google Analytics para entender como você lê e baixa o livro? <a href="privacidade.html">Privacidade</a></span>
+<button type="button" value="yes">Permitir</button>
+<button type="button" value="no">Recusar</button></aside>
+<script>(() => {
+  const panel = document.querySelector('[data-analytics]');
+  if (!panel) return;
+  const key = 'dados-nao-decidem:analytics:v1';
+  const policy = panel.hasAttribute('data-policy');
+  const controls = panel.querySelectorAll('button');
+  let active = false;
+  function apply(choice) {
+    panel.hidden = !policy && !!choice;
+    controls.forEach(button => button.setAttribute('aria-pressed', String(button.value === choice)));
+    if (choice !== 'yes') {
+      if (active) location.reload();
+      return;
+    }
+    if (active) return;
+    active = true;
+    const layer = window.dataLayer = window.dataLayer || [];
+    function gtag() { layer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    gtag('set', 'cookie_domain', 'none');
+    gtag('set', 'cookie_path', '/dados-nao-decidem/');
+    layer.push({'gtm.start': Date.now(), event:'gtm.js'});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WXPWD6TF';
+    document.head.append(script);
+  }
+  function read() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  controls.forEach(button => button.addEventListener('click', () => {
+    try { localStorage.setItem(key, button.value); } catch {}
+    apply(button.value);
+  }));
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) apply(read());
+  });
+  apply(read());
+})();
+</script>
 </div></section>
 <section id="apoiar" class="support" aria-labelledby="support-heading">
 <div class="wrap support-row">

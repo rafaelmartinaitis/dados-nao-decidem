@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy · Data Don&#x27;t Decide</title><meta name="description" content="How to Use Evidence to Choose, Act, and Correct Course Under Uncertainty">
 <meta name="theme-color" content="#faf8f2">
-<link rel="stylesheet" href="portal.7a873209dad3.css"><link rel="alternate" hreflang="pt-BR" href="privacidade.html"><link rel="alternate" hreflang="en" href="privacy.html">
+<link rel="stylesheet" href="portal.1e6cb24c3e86.css"><link rel="alternate" hreflang="pt-BR" href="privacidade.html"><link rel="alternate" hreflang="en" href="privacy.html">
 
 </head><body id="top">
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -11,7 +11,51 @@
 <a class="wordmark" href="english.html"><svg class="icon logo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4C7 4 7 12 12 12s5-8 10-8M2 20c5 0 5-8 10-8s5 8 10 8M1 12h22"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Data Don&#x27;t Decide</a>
 <nav class="nav-links" aria-label="Main navigation"><a class="nav-downloads" href="english.html#downloads">Downloads</a><a class="nav-comprar" href="english.html#comprar">Print edition</a><a class="nav-apoiar" href="english.html#apoiar"><svg class="icon coffee-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M6 2c-2 2 2 2 0 4m4-4c-2 2 2 2 0 4m4-4c-2 2 2 2 0 4"/></svg><span class="coffee-full">Buy me a coffee</span><span class="coffee-short">Support</span></a><a class="nav-leitura" href="english.html#leitura">Chapters</a></nav>
 <div class="language" role="group" aria-label="Language"><a data-language-switch href="privacidade.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português" title="Português">PT</a><a data-language-switch href="privacy.html" lang="en" hreflang="en" aria-label="English" title="English" aria-current="page">EN</a></div></div></header>
-<main id="conteudo"><div class="wrap privacy"><a class="back" href="english.html">← Back to the book</a><h1>Privacy</h1><p>Reading and downloads require no account. Reading preferences and position are saved only in this browser’s local storage when allowed.</p><p>The contact link opens my LinkedIn profile. You decide whether to send me a message.</p><p>The button copies the Pix key. You choose the amount and confirm the transfer in your banking app. This site does not collect banking details. Print purchases will be handled by the listed stores.</p></div></main>
+<main id="conteudo"><div class="wrap privacy"><a class="back" href="english.html">← Back to the book</a><h1>Privacy</h1><p>Reading and downloads require no account. Reading preferences and position are saved only in this browser’s local storage when allowed.</p><p>The contact link opens my LinkedIn profile. You decide whether to send me a message.</p><p>The button copies the Pix key. You choose the amount and confirm the transfer in your banking app. This site does not collect banking details. Print purchases will be handled by the listed stores.</p><p>With your permission, Google Analytics 4 uses cookies to measure visits, navigation and download clicks. Google receives information such as the page visited and device type. Your choice is saved in this browser. You can change it below at any time. Declining stops future measurement.</p><aside data-analytics data-policy hidden>
+<span>May I use Google Analytics cookies to understand how you read and download the book? </span>
+<button type="button" value="yes">Allow</button>
+<button type="button" value="no">Decline</button></aside>
+<script>(() => {
+  const panel = document.querySelector('[data-analytics]');
+  if (!panel) return;
+  const key = 'dados-nao-decidem:analytics:v1';
+  const policy = panel.hasAttribute('data-policy');
+  const controls = panel.querySelectorAll('button');
+  let active = false;
+  function apply(choice) {
+    panel.hidden = !policy && !!choice;
+    controls.forEach(button => button.setAttribute('aria-pressed', String(button.value === choice)));
+    if (choice !== 'yes') {
+      if (active) location.reload();
+      return;
+    }
+    if (active) return;
+    active = true;
+    const layer = window.dataLayer = window.dataLayer || [];
+    function gtag() { layer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    gtag('set', 'cookie_domain', 'none');
+    gtag('set', 'cookie_path', '/dados-nao-decidem/');
+    layer.push({'gtm.start': Date.now(), event:'gtm.js'});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WXPWD6TF';
+    document.head.append(script);
+  }
+  function read() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  controls.forEach(button => button.addEventListener('click', () => {
+    try { localStorage.setItem(key, button.value); } catch {}
+    apply(button.value);
+  }));
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) apply(read());
+  });
+  apply(read());
+})();
+</script></div></main>
 <footer><div class="wrap footer-row"><div>© 2026 Rafael Martinaitis. All rights reserved. Free reading does not grant a reproduction licence.</div>
 <a href="privacy.html">Privacy</a><a href="#top">Back to top ↑</a></div></footer>
 </body></html>
