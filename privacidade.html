@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacidade · Dados não decidem</title><meta name="description" content="Como usar evidências para escolher, agir e corrigir sob incerteza">
 <meta name="theme-color" content="#faf8f2">
-<link rel="stylesheet" href="portal.a844f6207498.css"><link rel="alternate" hreflang="pt-BR" href="privacidade.html"><link rel="alternate" hreflang="en" href="privacy.html">
+<link rel="stylesheet" href="portal.96ed5023e79c.css"><link rel="alternate" hreflang="pt-BR" href="privacidade.html"><link rel="alternate" hreflang="en" href="privacy.html">
 
 </head><body id="top">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -28,7 +28,7 @@
     copy.querySelector('span').replaceChildren(
       document.documentElement.lang.startsWith('pt') ? 'Permitir cookies do Google Analytics? ' : 'Allow Google Analytics cookies? ', more
     );
-    picker.querySelector('[data-interest]').before(copy);
+    picker.querySelector('.market-intro').before(copy);
     panels.push(copy);
   }
   const controls = panels.flatMap(el => [...el.querySelectorAll('button')]);
@@ -106,18 +106,19 @@
     const box = event.target.closest('.markets');
     if (!box || !active || read() === 'no') return;
     const lead = event.type === 'click';
-    if (lead && !event.target.closest('[data-interest]:not([hidden])')) return;
-    const option = box.querySelector('[data-market]').selectedOptions[0];
+    const option = event.target.closest('[data-market]');
+    if (lead && (!option || option.getAttribute('aria-pressed') === 'true')) return;
+    if (!lead && !event.target.matches('[data-edition]')) return;
     window.gtag('event', lead ? 'generate_lead' : 'book_store_select', {
       send_to: 'G-W90TVN1R30',
-      store_market: option.value,
-      store_name: option.dataset.store,
+      store_market: option?.value,
+      store_name: option?.dataset.store,
       store_status: 'coming_soon',
-      book_language: box.querySelector('[data-edition]').value,
+      book_language: box.querySelector('[data-edition]:checked').value,
       site_language: document.documentElement.lang.slice(0,2),
       book_format: 'print',
-      list_price: Number(option.dataset.price),
-      price_currency: option.dataset.currency,
+      list_price: option ? Number(option.dataset.price) : undefined,
+      price_currency: option?.dataset.currency,
       link_area: box.closest('dialog') ? 'dialog' : 'store_page'
     });
   }

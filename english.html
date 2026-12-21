@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data Don't Decide · Rafael Martinaitis</title><meta name="description" content="How to Use Evidence to Choose, Act, and Correct Course Under Uncertainty">
 <meta name="theme-color" content="#faf8f2">
-<link rel="stylesheet" href="portal.a844f6207498.css"><link rel="alternate" hreflang="pt-BR" href="index.html"><link rel="alternate" hreflang="en" href="english.html">
+<link rel="stylesheet" href="portal.96ed5023e79c.css"><link rel="alternate" hreflang="pt-BR" href="index.html"><link rel="alternate" hreflang="en" href="english.html">
 <link rel="stylesheet" href="confirm.54de40c413bc.css"><script type="module" src="confirm.a27cdf7ffebc.mjs"></script>
 <link rel="stylesheet" href="continuous.7a7b475d9511.css"></head><body id="top">
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -62,7 +62,7 @@
     copy.querySelector('span').replaceChildren(
       document.documentElement.lang.startsWith('pt') ? 'Permitir cookies do Google Analytics? ' : 'Allow Google Analytics cookies? ', more
     );
-    picker.querySelector('[data-interest]').before(copy);
+    picker.querySelector('.market-intro').before(copy);
     panels.push(copy);
   }
   const controls = panels.flatMap(el => [...el.querySelectorAll('button')]);
@@ -140,18 +140,19 @@
     const box = event.target.closest('.markets');
     if (!box || !active || read() === 'no') return;
     const lead = event.type === 'click';
-    if (lead && !event.target.closest('[data-interest]:not([hidden])')) return;
-    const option = box.querySelector('[data-market]').selectedOptions[0];
+    const option = event.target.closest('[data-market]');
+    if (lead && (!option || option.getAttribute('aria-pressed') === 'true')) return;
+    if (!lead && !event.target.matches('[data-edition]')) return;
     window.gtag('event', lead ? 'generate_lead' : 'book_store_select', {
       send_to: 'G-W90TVN1R30',
-      store_market: option.value,
-      store_name: option.dataset.store,
+      store_market: option?.value,
+      store_name: option?.dataset.store,
       store_status: 'coming_soon',
-      book_language: box.querySelector('[data-edition]').value,
+      book_language: box.querySelector('[data-edition]:checked').value,
       site_language: document.documentElement.lang.slice(0,2),
       book_format: 'print',
-      list_price: Number(option.dataset.price),
-      price_currency: option.dataset.currency,
+      list_price: option ? Number(option.dataset.price) : undefined,
+      price_currency: option?.dataset.currency,
       link_area: box.closest('dialog') ? 'dialog' : 'store_page'
     });
   }
@@ -231,34 +232,78 @@
 </div>
 </dialog>
 <dialog class="print-dialog" aria-labelledby="print-title" aria-describedby="print-message">
-<div class="print-panel"><button type="button" class="close-print" aria-label="Close"><svg class="icon close-icon" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"></path></svg></button>
+<div class="print-panel"><button type="button" class="close-print" autofocus aria-label="Close"><svg class="icon close-icon" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"></path></svg></button>
 <div class="print-heading">
 <img src="assets/capa-en.svg" width="66" height="94" alt="Data Don't Decide">
 <div><p class="eyebrow">Print edition</p><h2 id="print-title">Coming soon</h2></div></div>
 <p id="print-message">Estimated price before shipping and any additional taxes.</p>
 <div class="markets">
-<label>Store country<select data-market autofocus><option value="AU" data-store="Amazon.com.au" data-currency="AUD" data-price="12.99">Australia · AU$ 12.99</option><option value="BE" data-store="Amazon.com.be" data-currency="EUR" data-price="5.99">Belgium · € 5.99</option><option value="BR" data-store="UICLAP" data-currency="BRL" data-price="34.99">Brazil · R$ 34.99</option><option value="CA" data-store="Amazon.ca" data-currency="CAD" data-price="8.49">Canada · CA$ 8.49</option><option value="FR" data-store="Amazon.fr" data-currency="EUR" data-price="5.99">France · € 5.99</option><option value="DE" data-store="Amazon.de" data-currency="EUR" data-price="5.99">Germany · € 5.99</option><option value="IE" data-store="Amazon.ie" data-currency="EUR" data-price="5.99">Ireland · € 5.99</option><option value="IT" data-store="Amazon.it" data-currency="EUR" data-price="5.99">Italy · € 5.99</option><option value="JP" data-store="Amazon.co.jp" data-currency="JPY" data-price="1000">Japan · ¥ 1000</option><option value="NL" data-store="Amazon.nl" data-currency="EUR" data-price="5.99">Netherlands · € 5.99</option><option value="PL" data-store="Amazon.pl" data-currency="PLN" data-price="26.99">Poland · zł 26.99</option><option value="ES" data-store="Amazon.es" data-currency="EUR" data-price="5.99">Spain · € 5.99</option><option value="SE" data-store="Amazon.se" data-currency="SEK" data-price="64.99">Sweden · SEK 64.99</option><option value="GB" data-store="Amazon.co.uk" data-currency="GBP" data-price="5.49">United Kingdom · £ 5.49</option><option value="US" data-store="Amazon.com" data-currency="USD" data-price="6.49" selected>United States · US$ 6.49</option></select></label>
-<label>Book language<select data-edition><option value="pt">Portuguese</option><option value="en" selected>English</option></select></label>
-<button type="button" class="button primary" data-interest hidden>I’m interested · <span></span></button>
-<p role="status" hidden>Thanks for your interest! The store link will appear here when the book is available.</p>
+<div class="edition-tabs" role="radiogroup" aria-label="Book language"><b>Book language</b><label><input type="radio" name="edition" data-edition value="pt"><span>Portuguese</span></label><label><input type="radio" name="edition" data-edition value="en" checked><span>English</span></label></div>
+<p class="market-intro" hidden>Choose a store to express your interest.</p>
+<div class="market-grid" role="group" aria-label="Store country"><button type="button" class="market-card" disabled value="BR" data-market="BR" data-store="UICLAP" data-currency="BRL" data-price="34.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇧🇷</span><b>Brazil</b>
+<strong>R$ 34.99</strong><small>UICLAP</small></button><button type="button" class="market-card" disabled value="US" data-market="US" data-store="Amazon.com" data-currency="USD" data-price="6.49" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇺🇸</span><b>United States</b>
+<strong>US$ 6.49</strong><small>Amazon.com</small></button><button type="button" class="market-card" disabled value="CA" data-market="CA" data-store="Amazon.ca" data-currency="CAD" data-price="8.49" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇨🇦</span><b>Canada</b>
+<strong>CA$ 8.49</strong><small>Amazon.ca</small></button><button type="button" class="market-card" disabled value="GB" data-market="GB" data-store="Amazon.co.uk" data-currency="GBP" data-price="5.49" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇬🇧</span><b>United Kingdom</b>
+<strong>£ 5.49</strong><small>Amazon.co.uk</small></button><button type="button" class="market-card" disabled value="AU" data-market="AU" data-store="Amazon.com.au" data-currency="AUD" data-price="12.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇦🇺</span><b>Australia</b>
+<strong>AU$ 12.99</strong><small>Amazon.com.au</small></button><button type="button" class="market-card" disabled value="JP" data-market="JP" data-store="Amazon.co.jp" data-currency="JPY" data-price="1000" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇯🇵</span><b>Japan</b>
+<strong>¥ 1000</strong><small>Amazon.co.jp</small></button><button type="button" class="market-card" disabled value="PL" data-market="PL" data-store="Amazon.pl" data-currency="PLN" data-price="26.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇵🇱</span><b>Poland</b>
+<strong>zł 26.99</strong><small>Amazon.pl</small></button><button type="button" class="market-card" disabled value="SE" data-market="SE" data-store="Amazon.se" data-currency="SEK" data-price="64.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇸🇪</span><b>Sweden</b>
+<strong>SEK 64.99</strong><small>Amazon.se</small></button><button type="button" class="market-card" disabled value="BE" data-market="BE" data-store="Amazon.com.be" data-currency="EUR" data-price="5.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇧🇪</span><b>Belgium</b>
+<strong>€ 5.99</strong><small>Amazon.com.be</small></button><button type="button" class="market-card" disabled value="DE" data-market="DE" data-store="Amazon.de" data-currency="EUR" data-price="5.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇩🇪</span><b>Germany</b>
+<strong>€ 5.99</strong><small>Amazon.de</small></button><button type="button" class="market-card" disabled value="ES" data-market="ES" data-store="Amazon.es" data-currency="EUR" data-price="5.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇪🇸</span><b>Spain</b>
+<strong>€ 5.99</strong><small>Amazon.es</small></button><button type="button" class="market-card" disabled value="FR" data-market="FR" data-store="Amazon.fr" data-currency="EUR" data-price="5.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇫🇷</span><b>France</b>
+<strong>€ 5.99</strong><small>Amazon.fr</small></button><button type="button" class="market-card" disabled value="IE" data-market="IE" data-store="Amazon.ie" data-currency="EUR" data-price="5.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇮🇪</span><b>Ireland</b>
+<strong>€ 5.99</strong><small>Amazon.ie</small></button><button type="button" class="market-card" disabled value="IT" data-market="IT" data-store="Amazon.it" data-currency="EUR" data-price="5.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇮🇹</span><b>Italy</b>
+<strong>€ 5.99</strong><small>Amazon.it</small></button><button type="button" class="market-card" disabled value="NL" data-market="NL" data-store="Amazon.nl" data-currency="EUR" data-price="5.99" aria-pressed="false">
+<span class="market-flag" aria-hidden="true">🇳🇱</span><b>Netherlands</b>
+<strong>€ 5.99</strong><small>Amazon.nl</small></button></div>
+<span role="status" hidden>Thank you! The link will be here soon.</span>
 </div>
 <script>
 (() => {
  const box=document.currentScript.previousElementSibling;
- const market=box.querySelector('[data-market]');
- const button=box.querySelector('button');
- const note=box.querySelector('p');
- function refresh() {
-   button.querySelector('span').textContent=market.selectedOptions[0].dataset.store;
-   button.hidden=false;
+ const grid=box.querySelector('.market-grid');
+ const note=box.querySelector('[role=status]');
+ const language=()=>box.querySelector('[data-edition]:checked').value;
+ const preferred=(Intl.Locale && new Intl.Locale(navigator.language).region) || (language()==='pt'?'BR':'US');
+ const local=Array.from(grid.children).find(card=>card.value===preferred);
+ if(local) { grid.prepend(local); local.classList.add('local-market'); }
+ for(const card of grid.children) card.disabled=false;
+ box.querySelector('.market-intro').hidden=false;
+ function reset() {
+   grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
    note.hidden=true;
+   box.append(note);
  }
- box.addEventListener('change',refresh);
- button.addEventListener('click',()=>{
-   button.hidden=true;
-   note.hidden=false;
+ box.addEventListener('change',event=>{
+   if(!event.target.matches('[data-edition]'))return;
+   reset();
+   const cover=box.closest('.print-panel').querySelector('img');
+   cover.src=cover.src.replace(/capa-(pt|en)[.]svg/,'capa-'+language()+'.svg');
+   cover.alt=language()==='pt'?'Dados não decidem':"Data Don't Decide";
  });
- refresh();
+ grid.addEventListener('click',event=>{
+   const card=event.target.closest('[data-market]');
+   if(!card)return;
+   reset();
+   card.setAttribute('aria-pressed','true');
+   note.hidden=false;
+   card.append(note);
+ });
 })();
 </script><button type="button" class="button" data-dismiss>Got it</button></div>
 </dialog>
