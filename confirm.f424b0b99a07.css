@@ -1,0 +1,58 @@
+.optional-actions {margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.optional-actions p {font-size:12px;font-weight:600;color:var(--muted)}
+.optional-actions .linkedin,.request-coffee summary {display:flex;align-items:center;gap:10px;width:fit-content;min-height:42px;padding:7px 0;font-size:14px;font-weight:500;line-height:1.4;text-decoration:none}
+.optional-actions .linkedin:hover,.request-coffee summary:hover {text-decoration:underline;text-underline-offset:4px}
+.optional-actions .icon {width:20px;height:20px}
+.linkedin-icon {color:#0a66c2}
+.request-coffee summary {color:var(--rust)}
+.request-coffee summary::before {display:none}
+.request-coffee summary::after {content:"";width:6px;height:6px;transform:rotate(45deg);border-right:1.5px solid;border-bottom:1.5px solid;margin:0 0 3px 2px}
+.request-coffee[open] summary::after {transform:rotate(225deg);margin-top:6px}
+.request-coffee .pix-controls {gap:8px;padding:13px 16px;background:var(--pale);border-radius:8px}
+.request-coffee code {font:13px/1.5 Menlo,monospace;user-select:all;overflow-wrap:anywhere}
+.optional-actions .pix-controls button {width:fit-content;min-height:42px;padding:8px 14px}
+.optional-actions .pix-controls [role="status"] {font-size:13px;color:var(--muted)}
+/* The reader and the site have different themes. Keep the confirmation self-contained. */
+body:has(dialog.file-gate[open]) {overflow:hidden}
+.gate-page {margin:0;background:#e6eee6;min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+.file-gate {
+  --paper:#fbf9f3;--ink:#182f2d;--green:#10564d;--rust:#a34321;--line:#d5dacf;--pale:#eff3eb;--muted:#526460;
+  width:min(464px,calc(100% - 30px));max-width:none;color-scheme:light;
+  color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  padding:0;border:0;border-radius:16px;box-shadow:0 20px 70px #071b1938;
+}
+dialog.file-gate {max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overscroll-behavior:contain}
+dialog.file-gate:not([open]),.file-gate [hidden] {display:none!important}
+dialog.file-gate::backdrop {background:rgba(12,33,30,.6)}
+.file-gate,.file-gate * {box-sizing:border-box}
+.file-gate :focus-visible {outline:3px solid #bd4c23;outline-offset:3px}
+.file-gate p,.file-gate details {margin:0}
+.file-gate .icon {width:20px;height:20px;flex:none;vertical-align:middle}
+.file-gate button,.file-gate summary {cursor:pointer}
+.file-gate .gate-panel {position:relative;padding:30px 32px 22px}
+.file-gate .gate-close {position:absolute;right:10px;top:10px;display:grid;place-items:center;width:42px;height:42px;border:none;border-radius:50%;background:transparent;color:var(--ink);padding:0}
+.file-gate .gate-close:hover {background:var(--pale)}
+.gate-book {display:flex;align-items:center;gap:18px;padding-right:20px}
+.gate-book img {flex:none;display:block;width:66px;height:auto;box-shadow:1px 2px 2px #152a2226,4px 7px 13px #152a2224;transform:rotate(-4deg)}
+.file-gate .gate-tag {font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--green);margin-bottom:6px}
+.file-gate #gate-title {font:400 31px/1.08 Georgia,serif;letter-spacing:-.035em;color:var(--ink);margin:0;text-wrap:balance}
+.file-gate .gate-meta {color:var(--muted);font-size:14px;margin:22px 0 11px}
+.file-gate .gate-save,.file-gate .pix-controls button {display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:7px;background:var(--green);color:#fff;border:0;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;text-decoration:none}
+.file-gate .gate-save:hover,.file-gate .pix-controls button:hover {background:#093e38}
+.file-gate .linkedin {color:var(--green)}
+.file-gate summary {list-style:none}
+.file-gate summary::-webkit-details-marker {display:none}
+.file-gate .pix-controls,.file-gate .key-row {display:grid;grid-template-columns:minmax(0,1fr)}
+.file-gate .key-row {gap:5px;font-size:13px}
+.file-gate .pix-controls button {min-height:42px;font-size:14px}
+.file-gate .pix-controls button span {display:flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:540px) {
+  .file-gate .gate-panel {padding:25px 21px 15px}
+  .gate-book {gap:14px}
+  .gate-book img {width:55px}
+  .file-gate #gate-title {font-size:26px}
+  .file-gate .gate-meta {font-size:13px;margin-top:17px}
+  .optional-actions {margin-top:15px;padding-top:12px}
+  .request-coffee .pix-controls {padding:12px}
+  .optional-actions .pix-controls button {width:100%}
+}
