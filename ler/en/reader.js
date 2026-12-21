@@ -1,5 +1,11 @@
 /* Reader preferences remain on this browser; no account or external service. */
 (() => {
+  const chapter = document.body.dataset.section;
+  if (chapter && !location.hash && location.protocol.startsWith('http') &&
+      Array.prototype.findLastIndex && typeof HTMLDialogElement !== 'undefined') {
+    location.replace('../../english.html#ler/' + chapter.split('-')[0]);
+    return;
+  }
   const root = document.documentElement;
   const store = {
     get(key) { try { return localStorage.getItem('dnd-en:' + key); } catch { return null; } },
